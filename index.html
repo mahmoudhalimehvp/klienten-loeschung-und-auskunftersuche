@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontaktpräferenzen verwalten | Ihre Pflegeberatung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #0066a1;
+      --color-primary-hover: #004d7a;
+      --color-success: #8BC34A;
+      --color-success-hover: #7cb342;
+      --color-pflegehilfe-green: #8BC34A;
+      --color-pflegehilfe-green-btn: #8BC34A;
+      --color-pflegehilfe-orange: #e67e22;
+      --color-text: #333;
+      --color-text-muted: #666;
+      --color-border: #e0e0e0;
+      --color-bg: #fff;
+      --color-bg-alt: #f8f9fa;
+      --color-bg-card: #fff;
+      --color-loss-accent: #c0392b;
+      --color-topbar-bg: #f5f5f0;
+      --color-nav-green-strip: linear-gradient(90deg, #9bc98e 0%, #aed581 50%, #c5e1a5 100%);
+      --radius: 8px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--color-text);
+      background: var(--color-bg);
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+
+    /* ========== Header Pflegehilfe-Stil ========== */
+    .header-topbar {
+      background: var(--color-topbar-bg);
+      padding: 10px 0;
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+    }
+
+    .header-topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header-topbar a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+    }
+
+    .header-topbar a:hover { color: var(--color-text); }
+
+    .header-topbar span.sep { margin: 0 8px; color: var(--color-border); }
+
+    .header-main {
+      background: #fff;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .header-main-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo-block { display: flex; align-items: center; gap: 10px; }
+    .logo-img { display: block; height: 58px; width: auto; max-width: 200px; object-fit: contain; }
+
+    .header-phone { text-align: right; }
+    .header-phone-label { font-size: 0.875rem; color: var(--color-text-muted); margin-bottom: 2px; }
+    .header-phone-number { font-size: 1.5rem; font-weight: 700; color: var(--color-primary); }
+    .header-phone-hours { font-size: 0.8125rem; color: var(--color-text-muted); }
+
+    .header-trust { display: flex; align-items: center; gap: 20px; }
+    .trustpilot-block { display: flex; align-items: center; gap: 6px; }
+    .trustpilot-stars { color: #8BC34A; letter-spacing: 2px; }
+    .trustpilot-text { font-size: 0.8125rem; color: var(--color-text-muted); }
+    .tuv-badge {
+      display: block;
+      height: 56px;
+      width: auto;
+      max-width: 106px;
+      object-fit: contain;
+    }
+
+    .header-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .header-nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      min-height: 52px;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--color-text);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      padding: 14px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links a:hover { color: var(--color-pflegehilfe-green); }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .nav-search input {
+      padding: 8px 12px; border: none; font-size: 0.875rem;
+      width: 180px; font-family: inherit;
+    }
+    .nav-search input::placeholder { color: #999; }
+    .nav-search button {
+      background: var(--color-pflegehilfe-green);
+      color: #fff; border: none; padding: 8px 12px;
+      cursor: pointer; font-size: 1rem;
+    }
+
+    .header-green-strip {
+      height: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-green-strip::before {
+      content: '';
+      position: absolute;
+      left: -10px;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 60px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #8bc34a 0px,
+          #9ccc65 8px,
+          #aed581 16px,
+          #c5e1a5 24px,
+          #dcedc8 32px,
+          #aed581 40px,
+          #9ccc65 48px,
+          #8bc34a 56px
+        ),
+        linear-gradient(180deg, #c5e1a5 0%, #aed581 30%, #dcedc8 70%, #8bc34a 100%);
+      filter: blur(6px);
+      opacity: 0.92;
+    }
+
+    .breadcrumbs {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 20px 16px;
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+    }
+    .breadcrumbs a { color: var(--color-text-muted); text-decoration: none; }
+    .breadcrumbs a:hover { color: var(--color-pflegehilfe-green); }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+      background: #fafafa;
+    }
+
+    /* Präferenzen-Karte */
+    .card {
+      background: var(--color-bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 32px;
+      margin-bottom: 28px;
+    }
+
+    .card-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin: 0 0 12px 0;
+    }
+
+    .card-subtitle {
+      font-size: 0.9375rem;
+      color: var(--color-text-muted);
+      margin: 0 0 20px 0;
+    }
+
+    /* Headline & Einstieg */
+    .hero {
+      margin-bottom: 0;
+    }
+
+    .hero h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin: 0 0 16px 0;
+      line-height: 1.35;
+      text-align: left;
+    }
+
+    .hero-subtext-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .hero-media {
+      flex: 0 0 72px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #f1f8e9;
+    }
+
+    .hero-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .hero .subtext {
+      flex: 1;
+      font-size: 1rem;
+      color: var(--color-text-muted);
+      margin: 0;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    /* Form-Elemente */
+    label {
+      display: block;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--color-text);
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background: #fff;
+      margin-bottom: 20px;
+    }
+
+    input[type="email"],
+    input[type="tel"],
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background: #fff;
+      margin-bottom: 12px;
+    }
+
+    .pref-extra {
+      display: none;
+      margin-top: 4px;
+      margin-bottom: 20px;
+      padding: 20px;
+      background: var(--color-bg-alt);
+      border-radius: var(--radius);
+      border: 1px solid var(--color-border);
+    }
+
+    .pref-extra.is-visible {
+      display: block;
+    }
+
+    .pref-extra .form-group {
+      margin-bottom: 16px;
+    }
+
+    .pref-extra .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .pref-extra-note {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      margin-top: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--color-primary);
+    }
+
+    .checkbox-group label {
+      margin: 0;
+      font-weight: 400;
+      font-size: 0.9375rem;
+      cursor: pointer;
+    }
+
+    /* Verlust-Check */
+    .verlust-check {
+      border-left: 4px solid var(--color-loss-accent);
+      background: #fef8f8;
+    }
+
+    .verlust-check .card-title {
+      color: var(--color-loss-accent);
+    }
+
+    /* Snooze-Bereich */
+    .snooze-box {
+      background: linear-gradient(135deg, #f1f8e9 0%, #dcedc8 100%);
+      border: 1px solid #aed581;
+    }
+
+    .snooze-box .card-title {
+      color: var(--color-success);
+    }
+
+    .snooze-text {
+      font-size: 0.9375rem;
+      color: var(--color-text-muted);
+      margin: 0 0 24px 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 16px 24px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.05s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--color-primary-hover);
+    }
+
+    .btn-primary-green {
+      background: var(--color-pflegehilfe-green);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-primary-green:hover {
+      background: var(--color-success-hover);
+    }
+
+    .btn-success {
+      background: var(--color-success);
+      color: #fff;
+      width: 100%;
+      padding: 18px 24px;
+      font-size: 1.0625rem;
+    }
+
+    .btn-success:hover {
+      background: var(--color-success-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--color-success);
+      border: 2px solid var(--color-success);
+      width: 100%;
+    }
+
+    .btn-outline:hover {
+      background: rgba(139, 195, 74, 0.12);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn:disabled:hover {
+      background: var(--color-primary);
+    }
+
+    /* Abschluss-Bereich */
+    .abschluss {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .abschluss .btn-success {
+      margin-bottom: 20px;
+    }
+
+    .abschluss-link {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+    }
+
+    .abschluss-link:hover {
+      color: var(--color-text);
+    }
+
+    /* Versteckter Abmelde-Bereich (erscheint nach Klick auf "trotzdem keine Anrufe") */
+    .abmelde-flow {
+      display: none;
+      margin-top: 28px;
+    }
+
+    .abmelde-flow.is-visible {
+      display: block;
+    }
+
+    .save-preferences-note {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      margin-top: 20px;
+      padding: 16px;
+      background: var(--color-bg-alt);
+      border-radius: var(--radius);
+    }
+
+    /* ========== Footer Pflegehilfe-Stil ========== */
+    .site-footer {
+      background: #fff;
+      border-top: 1px solid var(--color-border);
+      margin-top: 56px;
+      padding: 48px 24px 32px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-cta {
+      text-align: center;
+      padding-bottom: 40px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .footer-cta h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin: 0 0 12px 0;
+    }
+
+    .footer-cta p {
+      font-size: 0.9375rem;
+      color: var(--color-text-muted);
+      margin: 0 0 24px 0;
+    }
+
+    .footer-cta .btn-footer {
+      display: inline-block;
+      padding: 16px 32px;
+      background: var(--color-pflegehilfe-green);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--radius);
+      font-size: 1rem;
+    }
+
+    .footer-cta .btn-footer:hover {
+      background: var(--color-success-hover);
+    }
+
+    .footer-contact {
+      text-align: center;
+      font-size: 0.9375rem;
+      color: var(--color-text-muted);
+      margin-top: 16px;
+    }
+
+    .footer-contact a {
+      color: var(--color-primary);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 28px 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col h3 {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin: 0 0 14px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-col li { margin-bottom: 8px; }
+
+    .footer-col a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+      font-size: 0.9375rem;
+    }
+
+    .footer-col a:hover { color: var(--color-pflegehilfe-green); }
+
+    .footer-seals {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 32px 0;
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .footer-seal {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      text-align: center;
+      max-width: 120px;
+    }
+
+    .footer-legal {
+      text-align: center;
+      padding-top: 24px;
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+    }
+
+    .footer-legal a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+    }
+
+    .footer-legal a:hover { color: var(--color-text); }
+    .footer-legal span.sep { margin: 0 8px; color: var(--color-border); }
+  </style>
+</head>
+<body>
+  <!-- Header wie pflegehilfe.org -->
+  <header class="header-topbar">
+    <div class="header-topbar-inner">
+      <a href="https://www.pflegehilfe.org/beratung/pflegeberatung">Beratung</a>
+      <span class="sep">|</span>
+      <a href="https://www.pflegehilfe.org/press">Presse</a>
+      <span class="sep">|</span>
+      <a href="https://www.pflegehilfe.org/karriere">Karriere</a>
+      <span class="sep">|</span>
+      <a href="https://www.pflegehilfe.org/mitglied-werden">Partner werden</a>
+      <span class="sep">|</span>
+      <a href="https://www.pflegehilfe.org/entlass-manager">Entlass-Manager</a>
+      <span class="sep">|</span>
+      <a href="https://www.pflegehilfe.org/anfragen-manager">Anfragen-Manager</a>
+    </div>
+  </header>
+
+  <div class="header-main">
+    <div class="header-main-inner">
+      <a href="https://www.pflegehilfe.org/" class="logo-block">
+        <img src="https://pflegehilfestorage.blob.core.windows.net/newsletter/logo-vp-165-62-1.png" alt="Verbund Pflegehilfe" width="165" height="62" class="logo-img">
+      </a>
+      <div class="header-phone">
+        <div class="header-phone-label">Kostenlose Beratung – Rufen Sie uns an:</div>
+        <div class="header-phone-number">06131/49 32 041</div>
+        <div class="header-phone-hours">Mo – So von 8:00 bis 20:00 Uhr</div>
+      </div>
+      <div class="header-trust">
+        <div class="trustpilot-block">
+          <span class="trustpilot-stars">★★★★★</span>
+          <div>
+            <strong>Hervorragend</strong><br>
+            <span class="trustpilot-text">99.541 Bewertungen auf Trustpilot</span>
+          </div>
+        </div>
+        <img src="https://pflegehilfestorage.blob.core.windows.net/newsletter/tuev-siegel-180-95-2.png" alt="TÜV-zertifizierte Kundenzufriedenheit" class="tuv-badge" width="90" height="48">
+      </div>
+    </div>
+  </div>
+
+  <nav class="header-nav">
+    <div class="header-nav-inner">
+      <div class="nav-links">
+        <a href="https://www.pflegehilfe.org/">Pflege & Wohnen <span aria-hidden="true">▾</span></a>
+        <a href="https://www.pflegehilfe.org/">Barrierefreies Zuhause <span aria-hidden="true">▾</span></a>
+        <a href="https://www.pflegehilfe.org/">Hilfsmittel & Mobilität <span aria-hidden="true">▾</span></a>
+        <a href="https://www.pflegehilfe.org/">Zuschüsse & Vorsorge <span aria-hidden="true">▾</span></a>
+        <a href="https://www.pflegehilfe.org/">Magazin <span aria-hidden="true">▾</span></a>
+      </div>
+      <div class="nav-search">
+        <input type="search" placeholder="Suchbegriff eingeben" aria-label="Suche">
+        <button type="button" aria-label="Suchen">🔍</button>
+      </div>
+    </div>
+  </nav>
+  <div class="header-green-strip"></div>
+
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="https://www.pflegehilfe.org/">Start</a> &gt; <a href="https://www.pflegehilfe.org/">Verbund Pflegehilfe</a> &gt; Kontaktpräferenzen
+  </nav>
+
+  <div class="container">
+
+    <!-- A: Headline & Einstieg -->
+    <section class="hero card">
+      <h1>Sicher, dass Sie auf Ihre persönliche Unterstützung verzichten möchten?</h1>
+      <div class="hero-subtext-row">
+        <div class="hero-media">
+          <img src="https://pflegehilfestorage.blob.core.windows.net/newsletter/sonder/portraet-max-130-124-1.png" alt="Maximilian Haas – Ihr Ansprechpartner" width="72" height="69">
+        </div>
+        <p class="subtext">Maximilian Haas und sein Team sind gerne für Sie da. Wenn Sie die telefonische Beratung beenden, verlieren Sie den direkten Draht zu Ihrem Experten.</p>
+      </div>
+    </section>
+
+    <!-- Präferenzen: Alternativen einstellen -->
+    <section class="card">
+      <h2 class="card-title">Kontakt anpassen statt beenden</h2>
+      <p class="card-subtitle">Viele unserer Klienten wählen eine angepasste Häufigkeit – wir helfen ihnen, informiert zu bleiben, ohne dass es zu viel wird.</p>
+
+      <div class="form-group">
+        <label for="newsletter">Newsletter</label>
+        <select id="newsletter" name="newsletter">
+          <option value="weekly">Wie bisher (regelmäßig)</option>
+          <option value="monthly">Seltener (z. B. monatlich)</option>
+          <option value="important">Nur Wichtiges (z. B. Fristen)</option>
+          <option value="none">Keinen Newsletter</option>
+        </select>
+        <div class="pref-extra" id="newsletterExtra" aria-live="polite">
+          <p class="pref-extra-note" id="newsletterExtraNote" style="margin-top:0; margin-bottom:12px;">Bitte bestätigen Sie Ihre E-Mail-Adresse für die Newsletter-Zustellung.</p>
+          <div class="form-group">
+            <label for="newsletterEmail">E-Mail-Adresse</label>
+            <input type="email" id="newsletterEmail" name="newsletterEmail" placeholder="ihre.email@beispiel.de" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="newsletterEmailConfirm">E-Mail-Adresse bestätigen</label>
+            <input type="email" id="newsletterEmailConfirm" name="newsletterEmailConfirm" placeholder="E-Mail-Adresse wiederholen" autocomplete="email">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="telefonie">Anrufe zur Nachfrage</label>
+        <select id="telefonie" name="telefonie">
+          <option value="regular">Wie bisher (regelmäßig)</option>
+          <option value="halfyearly">Seltener (halbjährig)</option>
+          <option value="yearly">Nur einmal jährlich</option>
+          <option value="none">Keine Anrufe</option>
+        </select>
+        <div class="pref-extra" id="telefonieExtra" aria-live="polite">
+          <p class="pref-extra-note" style="margin-top:0; margin-bottom:12px;">Unter welcher Telefonnummer können wir Sie erreichen?</p>
+          <div class="form-group">
+            <label for="telefonieNumber">Telefonnummer</label>
+            <input type="tel" id="telefonieNumber" name="telefonieNumber" placeholder="z. B. 06131 49 32 041" autocomplete="tel">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>SMS-Erinnerungen</label>
+        <div class="checkbox-group">
+          <input type="checkbox" id="sms" name="sms" checked>
+          <label for="sms">Ich möchte weiterhin SMS-Erinnerungen zu Fristen oder Terminen erhalten.</label>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary-green" id="savePreferences">Präferenzen speichern</button>
+      <p class="save-preferences-note" id="saveNote" aria-live="polite"></p>
+    </section>
+
+    <!-- B: Verlust-Check -->
+    <section class="card verlust-check" id="verlustSection">
+      <div class="checkbox-group">
+        <input type="checkbox" id="check1" name="verlust" aria-describedby="text1">
+        <label id="text1" for="check1">Ich weiß, dass ich bei dringenden Fragen ab sofort länger auf Antworten per E-Mail warten muss.</label>
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="check2" name="verlust" aria-describedby="text2">
+        <label id="text2" for="check2">Ich nehme in Kauf, wichtige Fristen (z. B. die 4-Wochen-Widerspruchsfrist oder den Verfall des Entlastungsbetrags am 30.06.) ohne Erinnerung selbst überwachen zu müssen.</label>
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="check3" name="verlust" aria-describedby="text3">
+        <label id="text3" for="check3">Mir ist klar, dass ich meinen festen Ansprechpartner verliere, der meine Situation bereits kennt.</label>
+      </div>
+
+      <div class="abmelde-flow" id="abmeldeFlow">
+        <p class="snooze-text">Wenn alle Punkte angekreuzt sind, können Sie die Beratung endgültig beenden.</p>
+        <button type="button" class="btn btn-primary" id="btnAbmelden" disabled>Beratung beenden & Kontakt löschen</button>
+      </div>
+    </section>
+
+    <!-- C: Snooze-Alternative -->
+    <section class="card snooze-box">
+      <h2 class="card-title">Pausieren statt beenden</h2>
+      <p class="snooze-text">Oft ist es gerade einfach zu viel. Statt sich ganz abzumelden, pausieren wir die Anrufe einfach für ein Quartal und melden uns erst wieder, wenn Sie den Kopf frei haben.</p>
+      <button type="button" class="btn btn-outline" id="btnSnooze">Beratung für 3 Monate pausieren</button>
+    </section>
+
+    <!-- D: Abschluss -->
+    <section class="abschluss">
+      <button type="button" class="btn btn-success" id="btnAktivLassen">Beratung aktiv lassen & Fenster schließen</button>
+      <div>
+        <button type="button" class="abschluss-link" id="linkTrotzdemAbmelden">Ich möchte trotzdem keine Anrufe mehr erhalten</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer wie pflegehilfe.org -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-cta">
+        <h2>Ihre kostenlose Pflegeberatung – Wir sind täglich für Sie da.</h2>
+        <p>Erfahren Sie, welche <strong>Pflegezuschüsse</strong> Ihnen zustehen. Vergleichen Sie <strong>beliebte Anbieter</strong> in Ihrer Region. Unser Service ist für Sie <strong>immer kostenlos</strong> und unverbindlich.</p>
+        <a href="https://www.pflegehilfe.org/beratung/pflegeberatung" class="btn-footer">Kostenlos beraten lassen »</a>
+        <div class="footer-contact">
+          06131/49 32 039 – Täglich, 8 - 20 Uhr<br>
+          <a href="mailto:info@pflegehilfe.de">info@pflegehilfe.de</a>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Weitere Services</h3>
+          <ul>
+            <li><a href="https://www.pflegehilfe.org/">Kostenloser Pflegegrad-Rechner</a></li>
+            <li><a href="https://www.pflegehilfe.org/">Beratung zu Pflege & Barrierefreiheit</a></li>
+            <li><a href="https://www.pflegehilfe.org/">Alle Zuschuss-Informationen erhalten</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Mehr zum Verbund Pflegehilfe</h3>
+          <ul>
+            <li><a href="https://www.pflegehilfe.org/">Über den Verbund Pflegehilfe</a></li>
+            <li><a href="https://www.pflegehilfe.org/karriere">Karriereportal</a></li>
+            <li><a href="https://www.pflegehilfe.org/newsletter">Kostenloser Pflege-Newsletter</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Presse & Expertenrat</h3>
+          <ul>
+            <li><a href="https://www.pflegehilfe.org/press">Pressebereich</a></li>
+            <li><a href="https://www.pflegehilfe.org/">Die Verbund Pflegehilfe Experten</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Für Pflegedienstleister</h3>
+          <ul>
+            <li><a href="https://www.pflegehilfe.org/mitglied-werden">Mitglied im Verbund werden</a></li>
+            <li><a href="https://www.pflegehilfe.org/entlass-manager">Entlass-Manager für Sozialdienste</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-seals">
+        <div class="footer-seal"><strong>Trustpilot</strong><br>Die am besten bewertete Pflegeberatung</div>
+        <div class="footer-seal"><strong>TÜV-zertifizierte Kundenzufriedenheit</strong><br>03/2024 – Note „sehr gut“</div>
+        <div class="footer-seal"><strong>Proven Expert</strong><br>Top-Dienstleister 2024</div>
+        <div class="footer-seal"><strong>Geprüfter Datenschutz</strong><br>02/2025 bestandene Prüfung</div>
+        <div class="footer-seal"><strong>CO2-neutrale Website</strong><br>pflegehilfe.org ist CO2-neutral</div>
+      </div>
+
+      <div class="footer-legal">
+        <a href="https://www.pflegehilfe.org/impressum">Impressum</a>
+        <span class="sep">|</span>
+        <a href="https://www.pflegehilfe.org/agb">AGB</a>
+        <span class="sep">|</span>
+        <a href="https://www.pflegehilfe.org/datenschutz">Datenschutz</a>
+        <span class="sep">|</span>
+        <a href="https://www.pflegehilfe.org/barrierefreiheit">Barrierefreiheitserklärung</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var check1 = document.getElementById('check1');
+      var check2 = document.getElementById('check2');
+      var check3 = document.getElementById('check3');
+      var abmeldeFlow = document.getElementById('abmeldeFlow');
+      var btnAbmelden = document.getElementById('btnAbmelden');
+      var btnSnooze = document.getElementById('btnSnooze');
+      var btnAktivLassen = document.getElementById('btnAktivLassen');
+      var linkTrotzdemAbmelden = document.getElementById('linkTrotzdemAbmelden');
+      var savePreferences = document.getElementById('savePreferences');
+      var saveNote = document.getElementById('saveNote');
+
+      var newsletterSelect = document.getElementById('newsletter');
+      var telefonieSelect = document.getElementById('telefonie');
+      var newsletterExtra = document.getElementById('newsletterExtra');
+      var telefonieExtra = document.getElementById('telefonieExtra');
+
+      function toggleNewsletterExtra() {
+        if (newsletterSelect.value !== 'weekly') {
+          newsletterExtra.classList.add('is-visible');
+          var note = document.getElementById('newsletterExtraNote');
+          if (newsletterSelect.value === 'none') {
+            note.textContent = 'Bitte geben Sie die E-Mail-Adresse an, für die die Änderung gelten soll.';
+          } else {
+            note.textContent = 'Bitte bestätigen Sie Ihre E-Mail-Adresse für die Newsletter-Zustellung.';
+          }
+        } else {
+          newsletterExtra.classList.remove('is-visible');
+        }
+      }
+
+      function toggleTelefonieExtra() {
+        if (telefonieSelect.value !== 'regular') {
+          telefonieExtra.classList.add('is-visible');
+        } else {
+          telefonieExtra.classList.remove('is-visible');
+        }
+      }
+
+      newsletterSelect.addEventListener('change', toggleNewsletterExtra);
+      telefonieSelect.addEventListener('change', toggleTelefonieExtra);
+
+      function allVerlustChecked() {
+        return check1.checked && check2.checked && check3.checked;
+      }
+
+      function updateAbmeldenButton() {
+        btnAbmelden.disabled = !allVerlustChecked();
+      }
+
+      check1.addEventListener('change', updateAbmeldenButton);
+      check2.addEventListener('change', updateAbmeldenButton);
+      check3.addEventListener('change', updateAbmeldenButton);
+
+      linkTrotzdemAbmelden.addEventListener('click', function () {
+        abmeldeFlow.classList.add('is-visible');
+        linkTrotzdemAbmelden.style.visibility = 'hidden';
+        document.getElementById('verlustSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      btnAbmelden.addEventListener('click', function () {
+        if (!allVerlustChecked()) return;
+        if (confirm('Möchten Sie die Beratung wirklich beenden? Ihr Kontakt wird dann gelöscht.')) {
+          alert('Hinweis: In einer echten Anwendung würde hier der Löschprozess ausgelöst. Diese Demo zeigt nur die Oberfläche.');
+        }
+      });
+
+      btnSnooze.addEventListener('click', function () {
+        if (confirm('Beratung für 3 Monate pausieren? Wir melden uns automatisch danach wieder bei Ihnen.')) {
+          alert('Pause aktiviert. Sie erhalten für 3 Monate keine Anrufe. Wir melden uns danach wieder.');
+        }
+      });
+
+      btnAktivLassen.addEventListener('click', function () {
+        window.close();
+        if (typeof window.close !== 'undefined' && !window.closed) {
+          document.body.innerHTML = '<div class="container" style="text-align:center;padding:2rem;"><p>Vielen Dank. Ihre Beratung bleibt aktiv. Sie können dieses Fenster jetzt schließen.</p></div>';
+        }
+      });
+
+      savePreferences.addEventListener('click', function () {
+        var newsletter = document.getElementById('newsletter').value;
+        var telefonie = document.getElementById('telefonie').value;
+        var sms = document.getElementById('sms').checked;
+        var newsletterEmail = document.getElementById('newsletterEmail');
+        var newsletterEmailConfirm = document.getElementById('newsletterEmailConfirm');
+        var telefonieNumber = document.getElementById('telefonieNumber');
+
+        if (newsletterExtra.classList.contains('is-visible')) {
+          if (!newsletterEmail.value.trim()) {
+            saveNote.textContent = 'Bitte geben Sie Ihre E-Mail-Adresse ein.';
+            newsletterEmail.focus();
+            return;
+          }
+          if (newsletterEmail.value !== newsletterEmailConfirm.value) {
+            saveNote.textContent = 'Die E-Mail-Adressen stimmen nicht überein.';
+            newsletterEmailConfirm.focus();
+            return;
+          }
+        }
+        if (telefonieExtra.classList.contains('is-visible')) {
+          if (!telefonieNumber.value.trim()) {
+            saveNote.textContent = 'Bitte geben Sie Ihre Telefonnummer ein.';
+            telefonieNumber.focus();
+            return;
+          }
+        }
+
+        saveNote.textContent = 'Präferenzen gespeichert. Newsletter: ' + document.getElementById('newsletter').selectedOptions[0].text + ', Anrufe: ' + document.getElementById('telefonie').selectedOptions[0].text + ', SMS: ' + (sms ? 'ja' : 'nein') + '.';
+        saveNote.setAttribute('role', 'status');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "klientenpraeferenz",
+  "version": "1.0.0",
+  "description": "Landingpage für Klienten-Kontaktpräferenzen (Pflegeberatung)",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve -l 3000",
+    "preview": "npx --yes serve -l 3000"
+  }
+}
