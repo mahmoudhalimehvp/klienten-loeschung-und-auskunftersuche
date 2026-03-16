@@ -1296,10 +1296,7 @@
       var btnWeiterhinProfitieren = document.getElementById('btnWeiterhinProfitieren');
       if (btnWeiterhinProfitieren) {
         btnWeiterhinProfitieren.addEventListener('click', function () {
-          window.close();
-          if (typeof window.close !== 'undefined' && !window.closed) {
-            document.body.innerHTML = '<div class="container" style="text-align:center;padding:2rem;"><p>Vielen Dank. Ihre Beratung bleibt aktiv. Sie können dieses Fenster jetzt schließen.</p></div>';
-          }
+          window.location.href = 'https://www.pflegehilfe.org/';
         });
       }
 
