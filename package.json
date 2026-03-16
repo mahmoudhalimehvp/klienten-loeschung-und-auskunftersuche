@@ -4,6 +4,7 @@
   "description": "Landingpage für Klienten-Kontaktpräferenzen (Pflegeberatung)",
   "private": true,
   "scripts": {
+    "dev": "npx --yes serve -l 3000",
     "start": "npx --yes serve -l 3000",
     "preview": "npx --yes serve -l 3000"
   }
