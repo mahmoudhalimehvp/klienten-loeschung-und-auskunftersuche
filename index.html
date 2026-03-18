@@ -607,20 +607,6 @@
       margin-bottom: 0;
     }
 
-    .slide3-kontakt-extra {
-      margin-top: 20px;
-      padding: 20px;
-      background: var(--color-bg-alt);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius);
-    }
-    .slide3-kontakt-extra .form-group {
-      margin-bottom: 16px;
-    }
-    .slide3-kontakt-extra .form-group:last-of-type {
-      margin-bottom: 0;
-    }
-
     .slide3-wochentage {
       display: flex;
       flex-wrap: wrap;
@@ -1214,19 +1200,6 @@
           <input type="tel" id="anrufNurNummer" name="anrufNurNummer" placeholder="z. B. 06131 49 32 041" autocomplete="tel">
         </div>
         </div>
-
-        <div class="slide3-kontakt-extra" id="slide3KontaktExtra" aria-live="polite" style="display: none;">
-          <p class="form-section-intro">Bitte geben Sie mindestens eine Kontaktmöglichkeit an, damit wir Sie zuordnen können.</p>
-          <div class="form-group">
-            <label for="slide3Email">E-Mail-Adresse</label>
-            <input type="email" id="slide3Email" name="slide3Email" placeholder="ihre.email@beispiel.de" autocomplete="email">
-          </div>
-          <div class="form-group">
-            <label for="slide3Tel">Telefonnummer</label>
-            <input type="tel" id="slide3Tel" name="slide3Tel" placeholder="z. B. 06131 49 32 041" autocomplete="tel">
-          </div>
-          <p class="form-hint slide3-kontakt-error" id="slide3KontaktError" role="alert" style="display: none; color: var(--color-loss-accent);">Bitte E-Mail-Adresse oder Telefonnummer eingeben.</p>
-        </div>
       </section>
 
       <section class="abschluss">
@@ -1488,45 +1461,7 @@
       }
 
 
-      var anrufRegularitaet = document.getElementById('anrufRegularitaet');
-      var anrufPause = document.getElementById('anrufPause');
-      var slide3KontaktExtra = document.getElementById('slide3KontaktExtra');
-      var slide3Email = document.getElementById('slide3Email');
-      var slide3Tel = document.getElementById('slide3Tel');
-      var slide3KontaktError = document.getElementById('slide3KontaktError');
-
-      function slide3NeedsKontakt() {
-        return anrufRegularitaet && anrufPause && (anrufRegularitaet.value !== 'regular' || anrufPause.value !== 'none');
-      }
-
-      function slide3KontaktFilled() {
-        return (slide3Email && slide3Email.value.trim() !== '') || (slide3Tel && slide3Tel.value.trim() !== '');
-      }
-
-      function updateSlide3Kontakt() {
-        if (!slide3KontaktExtra || !btnAktivLassen) return;
-        var need = slide3NeedsKontakt();
-        slide3KontaktExtra.style.display = need ? 'block' : 'none';
-        if (slide3KontaktError) slide3KontaktError.style.display = 'none';
-        btnAktivLassen.disabled = need && !slide3KontaktFilled();
-      }
-
-      if (anrufRegularitaet) anrufRegularitaet.addEventListener('change', updateSlide3Kontakt);
-      if (anrufPause) anrufPause.addEventListener('change', updateSlide3Kontakt);
-      if (slide3Email) slide3Email.addEventListener('input', updateSlide3Kontakt);
-      if (slide3Email) slide3Email.addEventListener('blur', updateSlide3Kontakt);
-      if (slide3Tel) slide3Tel.addEventListener('input', updateSlide3Kontakt);
-      if (slide3Tel) slide3Tel.addEventListener('blur', updateSlide3Kontakt);
-
       btnAktivLassen.addEventListener('click', function () {
-        if (slide3KontaktExtra && slide3KontaktExtra.style.display === 'block') {
-          if (!slide3KontaktFilled()) {
-            if (slide3KontaktError) slide3KontaktError.style.display = 'block';
-            if (slide3Email && !slide3Email.value.trim()) slide3Email.focus();
-            else if (slide3Tel) slide3Tel.focus();
-            return;
-          }
-        }
         goToSlide(slide6);
       });
     })();
