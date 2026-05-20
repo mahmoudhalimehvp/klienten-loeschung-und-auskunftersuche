@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verarbeitung Ihrer Daten | Verbund Pflegehilfe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #0066a1;
+      --color-primary-hover: #004d7a;
+      --color-success: #8BC34A;
+      --color-retention-green: #99C24D;
+      --color-retention-green-hover: #8ab344;
+      --color-retention-accent-line: #8EB1C2;
+      --color-text: #333;
+      --color-text-muted: #666;
+      --color-border: #e0e0e0;
+      --color-bg-alt: #f8f9fa;
+      --color-topbar-bg: #f5f5f0;
+      --color-pflegehilfe-green: #8BC34A;
+      --radius: 8px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.08);
+      --text-xs: 0.8125rem;
+      --text-sm: 0.875rem;
+      --text-base: 1rem;
+      --text-md: 0.9375rem;
+      --text-lg: 1.125rem;
+      --text-xl: 1.25rem;
+      --text-2xl: 1.5rem;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--color-text);
+      background: #fafafa;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+
+    /* ========== Header Pflegehilfe-Stil (wie index.html) ========== */
+    .header-topbar {
+      background: var(--color-topbar-bg);
+      padding: 10px 0;
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+    }
+
+    .header-topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header-topbar a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+    }
+
+    .header-topbar a:hover { color: var(--color-text); }
+
+    .header-topbar span.sep { margin: 0 8px; color: var(--color-border); }
+
+    .header-main {
+      background: #fff;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .header-main-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo-block { display: flex; align-items: center; gap: 10px; }
+    .logo-img { display: block; height: 58px; width: auto; max-width: 200px; object-fit: contain; }
+
+    .header-phone { text-align: right; }
+    .header-phone-label { font-size: 0.875rem; color: var(--color-text-muted); margin-bottom: 2px; }
+    .header-phone-number { font-size: 1.5rem; font-weight: 700; color: var(--color-primary); }
+    .header-phone-hours { font-size: 0.8125rem; color: var(--color-text-muted); }
+
+    .header-trust { display: flex; align-items: center; gap: 20px; }
+    .trustpilot-block { display: flex; align-items: center; gap: 6px; }
+    .trustpilot-stars { color: #8BC34A; letter-spacing: 2px; }
+    .trustpilot-text { font-size: 0.8125rem; color: var(--color-text-muted); }
+    .tuv-badge {
+      display: block;
+      height: 56px;
+      width: auto;
+      max-width: 106px;
+      object-fit: contain;
+    }
+
+    .header-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .header-nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      min-height: 52px;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--color-text);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      padding: 14px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links a:hover { color: var(--color-pflegehilfe-green); }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .nav-search input {
+      padding: 8px 12px; border: none; font-size: 0.875rem;
+      width: 180px; font-family: inherit;
+    }
+    .nav-search input::placeholder { color: #999; }
+    .nav-search button {
+      background: var(--color-pflegehilfe-green);
+      color: #fff; border: none; padding: 8px 12px;
+      cursor: pointer; font-size: 1rem;
+    }
+
+    .header-green-strip {
+      height: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-green-strip::before {
+      content: '';
+      position: absolute;
+      left: -10px;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 60px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #8bc34a 0px,
+          #9ccc65 8px,
+          #aed581 16px,
+          #c5e1a5 24px,
+          #dcedc8 32px,
+          #aed581 40px,
+          #9ccc65 48px,
+          #8bc34a 56px
+        ),
+        linear-gradient(180deg, #c5e1a5 0%, #aed581 30%, #dcedc8 70%, #8bc34a 100%);
+      filter: blur(6px);
+      opacity: 0.92;
+    }
+
+    .page-main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--color-border);
+      padding: 28px 24px;
+    }
+
+    .card + .card { margin-top: 20px; }
+
+    .section-title {
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--color-text);
+      margin: 0 0 12px;
+      line-height: 1.35;
+    }
+
+    .section-intro {
+      font-size: var(--text-base);
+      color: var(--color-text-muted);
+      margin: 0 0 20px;
+      line-height: 1.55;
+    }
+
+    /* 1. Hero & Trust */
+    .hero-card h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--color-retention-accent-line);
+      line-height: 1.3;
+    }
+
+    .hero-sub {
+      font-size: var(--text-lg);
+      color: var(--color-text-muted);
+      margin: 0 0 24px;
+      line-height: 1.5;
+    }
+
+    .trust-statements {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .trust-statements li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: var(--text-md);
+      color: var(--color-text);
+    }
+
+    .trust-icon {
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--color-retention-green);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .trust-drive-banner {
+      margin-top: 24px;
+      padding: 40px 28px;
+      background: #8dbd4c;
+      color: #fff;
+      text-align: center;
+      border-radius: var(--radius);
+    }
+
+    .trust-drive-banner h2 {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      margin: 0 0 20px;
+      line-height: 1.35;
+      color: #fff;
+    }
+
+    .trust-drive-banner p {
+      font-size: var(--text-base);
+      line-height: 1.6;
+      margin: 0 0 16px;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #fff;
+    }
+
+    .trust-drive-banner p:last-child {
+      margin-bottom: 0;
+    }
+
+    .partners-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 20px 32px;
+      margin-top: 0;
+      padding: 24px 20px;
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-top: none;
+      border-radius: 0 0 var(--radius) var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .partners-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px 24px;
+    }
+
+    .partners-label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: #999;
+      white-space: nowrap;
+    }
+
+    .partners-logos {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .partners-logos img {
+      height: 40px;
+      width: auto;
+      max-width: 120px;
+      object-fit: contain;
+      filter: grayscale(100%);
+      opacity: 0.85;
+    }
+
+    .partner-logo-text {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: #888;
+      line-height: 1.25;
+      text-align: center;
+      max-width: 140px;
+    }
+
+    .partner-logo-text.is-compact {
+      font-size: var(--text-xs);
+      max-width: 100px;
+    }
+
+    .trust-drive-wrap {
+      margin-top: 24px;
+    }
+
+    .trust-drive-wrap .trust-drive-banner {
+      margin-top: 0;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    /* Rights list */
+    .rights-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .rights-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--color-border);
+      font-size: var(--text-sm);
+      line-height: 1.45;
+      color: var(--color-text-muted);
+    }
+
+    .rights-list li:last-child { border-bottom: none; }
+
+    .rights-list strong {
+      display: inline;
+      color: var(--color-primary);
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+
+    .rights-list strong::after {
+      content: ': ';
+      font-weight: 600;
+    }
+
+    .rights-list li.is-deletion strong { color: var(--color-text-muted); }
+
+    .rights-block .section-intro {
+      margin-bottom: 12px;
+      font-size: var(--text-sm);
+    }
+
+    .rights-block .section-title {
+      font-size: var(--text-lg);
+      margin-bottom: 8px;
+    }
+
+    /* CTA Auskunft */
+    .cta-auskunft {
+      text-align: center;
+      padding: 36px 28px;
+      background: linear-gradient(180deg, #fff 0%, #f8faf8 100%);
+      border: 2px solid #e8f0e4;
+    }
+
+    .cta-auskunft h2 {
+      font-size: var(--text-2xl);
+      margin: 0 0 12px;
+      color: var(--color-text);
+    }
+
+    .cta-auskunft p {
+      font-size: var(--text-base);
+      color: var(--color-text-muted);
+      margin: 0 auto 24px;
+      max-width: 480px;
+      line-height: 1.55;
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: inherit;
+      font-size: var(--text-base);
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-primary-cta {
+      background: var(--color-retention-green);
+      color: #fff;
+      padding: 18px 32px;
+      min-width: 280px;
+      box-shadow: 0 2px 8px rgba(153, 194, 77, 0.4);
+    }
+
+    .btn-primary-cta:hover {
+      background: var(--color-retention-green-hover);
+    }
+
+    .cta-note {
+      margin-top: 16px;
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+    }
+
+    /* FAQ */
+    .faq-item {
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .faq-item:last-child { border-bottom: none; }
+
+    .faq-item summary {
+      padding: 16px 0;
+      font-weight: 600;
+      font-size: var(--text-base);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: '+';
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--color-primary);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after { content: '−'; }
+
+    .faq-answer {
+      padding: 0 0 16px;
+      font-size: var(--text-md);
+      color: var(--color-text-muted);
+      line-height: 1.55;
+    }
+
+    .faq-answer ul {
+      margin: 8px 0 0;
+      padding-left: 1.25rem;
+    }
+
+    /* Deletion – understated */
+    .deletion-section {
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .deletion-section .section-title {
+      font-size: var(--text-lg);
+      color: var(--color-text-muted);
+      font-weight: 600;
+    }
+
+    .link-deletion-trigger {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      text-decoration: underline;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .link-deletion-trigger:hover {
+      color: var(--color-text);
+    }
+
+    .deletion-flow {
+      display: none;
+      margin-top: 20px;
+    }
+
+    .deletion-flow.is-visible {
+      display: block;
+    }
+
+    .deletion-step {
+      display: none;
+      padding: 24px;
+      background: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+    }
+
+    .deletion-step.is-active { display: block; }
+
+    .deletion-step h3 {
+      font-size: var(--text-base);
+      margin: 0 0 16px;
+      font-weight: 700;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .radio-group label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: var(--text-md);
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .radio-group input { margin-top: 4px; accent-color: var(--color-primary); }
+
+    .deletion-hint {
+      font-size: var(--text-md);
+      color: var(--color-text-muted);
+      line-height: 1.55;
+      margin: 0 0 16px;
+    }
+
+    .checkbox-confirm {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: var(--text-md);
+    }
+
+    .checkbox-confirm input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--color-primary);
+    }
+
+    .deletion-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-step-back {
+      background: transparent;
+      color: var(--color-text-muted);
+      border: 1px solid var(--color-border);
+      padding: 12px 20px;
+    }
+
+    .btn-step-next {
+      background: var(--color-primary);
+      color: #fff;
+      padding: 12px 24px;
+    }
+
+    .btn-step-next:hover { background: var(--color-primary-hover); }
+
+    .btn-step-final {
+      background: #fff;
+      color: var(--color-text-muted);
+      border: 1px solid var(--color-border);
+      padding: 12px 24px;
+      font-weight: 600;
+    }
+
+    .btn-step-final:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .deletion-success {
+      display: none;
+      padding: 24px;
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      text-align: center;
+    }
+
+    .deletion-success.is-visible { display: block; }
+
+    .site-footer-mini {
+      max-width: 800px;
+      margin: 32px auto 0;
+      padding: 24px 20px;
+      text-align: center;
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .site-footer-mini a { color: var(--color-text-muted); }
+
+    @media (max-width: 600px) {
+      .hero-card h1 { font-size: var(--text-2xl); }
+      .btn-primary-cta { min-width: 100%; width: 100%; }
+      .header-phone { text-align: left; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header wie pflegehilfe.org / index.html -->
+  <header class="header-topbar">
+    <div class="header-topbar-inner">
+      <a href="https://www.pflegehilfe.org/beratung/pflegeberatung">Beratung</a>
+      <span class="sep">|</span>
+      <a href="https://www.pflegehilfe.org/press">Presse</a>
+      <span class="sep">|</span>
+      <a href="https://www.pflegehilfe.org/karriere">Karriere</a>
+      <span class="sep">|</span>
+      <a href="https://www.pflegehilfe.org/mitglied-werden">Partner werden</a>
+      <span class="sep">|</span>
+      <a href="https://www.pflegehilfe.org/entlass-manager">Entlass-Manager</a>
+      <span class="sep">|</span>
+      <a href="https://www.pflegehilfe.org/anfragen-manager">Anfragen-Manager</a>
+    </div>
+  </header>
+
+  <div class="header-main">
+    <div class="header-main-inner">
+      <a href="https://www.pflegehilfe.org/" class="logo-block">
+        <img src="https://pflegehilfestorage.blob.core.windows.net/newsletter/logo-vp-165-62-1.png" alt="Verbund Pflegehilfe" width="165" height="62" class="logo-img">
+      </a>
+      <div class="header-phone">
+        <div class="header-phone-label">Kostenlose Beratung – Rufen Sie uns an:</div>
+        <div class="header-phone-number">06131/49 32 041</div>
+        <div class="header-phone-hours">Mo – So von 8:00 bis 20:00 Uhr</div>
+      </div>
+      <div class="header-trust">
+        <div class="trustpilot-block">
+          <span class="trustpilot-stars">★★★★★</span>
+          <div>
+            <strong>Hervorragend</strong><br>
+            <span class="trustpilot-text">99.541 Bewertungen auf Trustpilot</span>
+          </div>
+        </div>
+        <img src="https://pflegehilfestorage.blob.core.windows.net/newsletter/tuev-siegel-180-95-2.png" alt="TÜV-zertifizierte Kundenzufriedenheit" class="tuv-badge" width="90" height="48">
+      </div>
+    </div>
+  </div>
+
+  <nav class="header-nav">
+    <div class="header-nav-inner">
+      <div class="nav-links">
+        <a href="https://www.pflegehilfe.org/">Pflege & Wohnen <span aria-hidden="true">▾</span></a>
+        <a href="https://www.pflegehilfe.org/">Barrierefreies Zuhause <span aria-hidden="true">▾</span></a>
+        <a href="https://www.pflegehilfe.org/">Hilfsmittel & Mobilität <span aria-hidden="true">▾</span></a>
+        <a href="https://www.pflegehilfe.org/">Zuschüsse & Vorsorge <span aria-hidden="true">▾</span></a>
+        <a href="https://www.pflegehilfe.org/">Magazin <span aria-hidden="true">▾</span></a>
+      </div>
+      <div class="nav-search">
+        <input type="search" placeholder="Suchbegriff eingeben" aria-label="Suche">
+        <button type="button" aria-label="Suchen">🔍</button>
+      </div>
+    </div>
+  </nav>
+  <div class="header-green-strip"></div>
+
+  <main class="page-main">
+    <!-- 1. Hero, Vertrauen & Sicherheit -->
+    <section class="section" aria-labelledby="hero-title">
+      <article class="card hero-card">
+        <h1 id="hero-title">Ihre Daten. Transparent. Sicher. Unter Ihrer Kontrolle.</h1>
+        <p class="hero-sub">Wir legen höchsten Wert auf Datenschutz, Transparenz und einen verantwortungsvollen Umgang mit personenbezogenen Daten.</p>
+        <ul class="trust-statements">
+          <li><span class="trust-icon" aria-hidden="true">✓</span><span>Ihre Daten werden vertraulich verarbeitet.</span></li>
+          <li><span class="trust-icon" aria-hidden="true">✓</span><span>Keine Weitergabe ohne rechtliche Grundlage oder Einwilligung.</span></li>
+          <li><span class="trust-icon" aria-hidden="true">✓</span><span>DSGVO-konforme Datenverarbeitung.</span></li>
+          <li><span class="trust-icon" aria-hidden="true">✓</span><span>Moderne Sicherheitsstandards.</span></li>
+          <li><span class="trust-icon" aria-hidden="true">✓</span><span>Hosting &amp; Verarbeitung innerhalb Deutschlands / EU.</span></li>
+        </ul>
+      </article>
+      <div class="trust-drive-wrap">
+        <div class="trust-drive-banner">
+          <p>In den letzten sechs Jahren durften wir über 2 Millionen Menschen beraten. Wir beraten Sie an sieben Tagen in der Woche zu allen Themen rund um Pflege und Barrierefreiheit. Unsere Kundenzufriedenheit wurde vom TÜV-Saarland mit „sehr gut“ ausgezeichnet. Und auch unsere Klienten bewerten unseren Service mit „hervorragend“.</p>
+        </div>
+        <div class="partners-bar" aria-label="Zertifizierungen und Partner">
+          <div class="partners-group">
+            <span class="partners-label">Zertifiziert von:</span>
+            <div class="partners-logos">
+              <img src="https://pflegehilfestorage.blob.core.windows.net/newsletter/tuev-siegel-180-95-2.png" alt="TÜV Saarland" width="90" height="48">
+            </div>
+          </div>
+          <div class="partners-group">
+            <span class="partners-label">Unterstützt:</span>
+            <div class="partners-logos">
+              <span class="partner-logo-text">Pflegende Angehörige e.V.</span>
+              <span class="partner-logo-text is-compact">wege aus der einsamkeit e.V.</span>
+              <span class="partner-logo-text is-compact">INTENSIV Kinder</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Warum wir Daten speichern -->
+    <section class="section" aria-labelledby="why-title">
+      <article class="card">
+        <h2 class="section-title" id="why-title">Warum personenbezogene Daten verarbeitet werden</h2>
+        <p class="section-intro" style="margin-bottom: 0;">
+          Die Verarbeitung personenbezogener Daten erfolgt ausschließlich im Rahmen gesetzlicher Vorgaben sowie zur bestmöglichen Betreuung und Bearbeitung Ihrer Anliegen. Daten werden nicht wahllos gespeichert, sondern gezielt dort, wo sie für Beratung, Dokumentation Ihrer Wünsche und gesetzliche Pflichten erforderlich sind.
+        </p>
+        <ul class="trust-statements" style="margin-top: 20px;">
+          <li><span class="trust-icon" aria-hidden="true">✓</span><span>Nachvollziehbare Zwecke – Sie wissen, wofür welche Information genutzt wird.</span></li>
+          <li><span class="trust-icon" aria-hidden="true">✓</span><span>Kontrollierte Prozesse – Zugriff nur für berechtigte Mitarbeitende.</span></li>
+          <li><span class="trust-icon" aria-hidden="true">✓</span><span>Professionelle Betreuung – Ihr Ansprechpartner kennt Ihre Situation.</span></li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 3. DSGVO-Rechte -->
+    <section class="section rights-block" aria-labelledby="rights-title">
+      <article class="card">
+        <h2 class="section-title" id="rights-title">Ihre Datenschutzrechte</h2>
+        <p class="section-intro">
+          Sie haben jederzeit das Recht auf Auskunft über die zu Ihrer Person gespeicherten Daten sowie unter bestimmten Voraussetzungen auf Berichtigung, Einschränkung oder Löschung.
+        </p>
+        <ul class="rights-list">
+          <li><strong>Auskunft (Art. 15 DSGVO)</strong> Übersicht der zu Ihrer Person gespeicherten Daten.</li>
+          <li><strong>Transparenz</strong> Informationen zu Zweck, Herkunft und Empfängern der Daten.</li>
+          <li><strong>Berichtigung (Art. 16 DSGVO)</strong> Korrektur unrichtiger oder unvollständiger Angaben.</li>
+          <li><strong>Einschränkung (Art. 18 DSGVO)</strong> Verarbeitung unter bestimmten Voraussetzungen aussetzen.</li>
+          <li class="is-deletion"><strong>Löschung (Art. 17 DSGVO)</strong> Löschung, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 4. Auskunftsersuch – Haupt-CTA -->
+    <section class="section" aria-labelledby="auskunft-title">
+      <article class="card cta-auskunft">
+        <h2 id="auskunft-title">Datenauskunft herunterladen</h2>
+        <p>Erhalten Sie eine Übersicht der zu Ihrer Person gespeicherten Daten gemäß Art. 15 DSGVO – transparent, strukturiert und zum Download bereit.</p>
+        <button type="button" class="btn btn-primary-cta" id="btnDownloadAuskunft">Datenauskunft herunterladen</button>
+        <p class="cta-note">Die Datei wird auf Ihrem Gerät gespeichert. Bei Rückfragen: <a href="mailto:datenschutz@pflegehilfe.de">datenschutz@pflegehilfe.de</a></p>
+      </article>
+    </section>
+
+    <!-- 5. FAQ -->
+    <section class="section" aria-labelledby="faq-title">
+      <article class="card">
+        <h2 class="section-title" id="faq-title">Häufige Fragen zum Datenschutz</h2>
+        <details class="faq-item">
+          <summary>Welche Daten werden gespeichert?</summary>
+          <div class="faq-answer">
+            <p>Je nach Nutzung unserer Services können u. a. Kontaktdaten, Beratungsinhalte, Präferenzen zu Anrufen und Korrespondenz gespeichert werden. In Ihrer Datenauskunft sehen Sie eine zusammengefasste Übersicht.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Warum werden Daten gespeichert?</summary>
+          <div class="faq-answer">
+            <p>Zur Durchführung der Beratung, zur Dokumentation Ihrer Kontaktwünsche, zur Erfüllung gesetzlicher Pflichten und – mit Ihrer Einwilligung – für Informationen zu relevanten Themen rund um Pflege.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Wie lange werden Daten aufbewahrt?</summary>
+          <div class="faq-answer">
+            <p>Nur so lange, wie es für den jeweiligen Zweck erforderlich ist oder gesetzliche Aufbewahrungsfristen es vorschreiben. Danach werden Daten gelöscht oder anonymisiert.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Wer hat Zugriff auf meine Daten?</summary>
+          <div class="faq-answer">
+            <p>Ausschließlich berechtigte Mitarbeitende im Rahmen ihrer Aufgaben sowie ggf. Auftragsverarbeiter mit vertraglichen Datenschutzvereinbarungen. Eine Weitergabe an Dritte erfolgt nur bei gesetzlicher Pflicht oder Einwilligung.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Wie wird Datenschutz sichergestellt?</summary>
+          <div class="faq-answer">
+            <p>Durch technische und organisatorische Maßnahmen: Zugriffskontrollen, Verschlüsselung, Schulungen, regelmäßige Prüfungen und einen benannten Datenschutzbeauftragten.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Was passiert bei einer vollständigen Datenlöschung?</summary>
+          <div class="faq-answer">
+            <p>Bei einer vollständigen Löschung werden personenbezogene Daten in unseren Systemen entfernt, soweit dem keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Bitte beachten Sie:</p>
+            <ul>
+              <li>Bestimmte Informationen können danach nicht wiederhergestellt werden.</li>
+              <li>Frühere Anliegen und Beratungshistorien sind nicht mehr nachvollziehbar.</li>
+              <li>Einzelne Daten können aufgrund gesetzlicher Vorgaben weiterhin aufbewahrt werden müssen.</li>
+            </ul>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Welche gesetzlichen Aufbewahrungspflichten bestehen?</summary>
+          <div class="faq-answer">
+            <p>Je nach Sachverhalt können handels- oder steuerrechtliche Fristen sowie dokumentationspflichtige Bereiche der Pflegeberatung greifen. In solchen Fällen schränken wir die Verarbeitung ein oder löschen nach Ablauf der Frist.</p>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <!-- 6. Datenlöschung – zurückhaltend, mehrstufig -->
+    <section class="deletion-section" aria-labelledby="deletion-title">
+      <h2 class="section-title" id="deletion-title">Weitere Datenschutzanfragen</h2>
+      <p class="section-intro" style="margin-bottom: 0;">
+        Wenn Sie eine Löschung Ihrer Daten beantragen möchten, können Sie dies hier in wenigen Schritten tun.
+      </p>
+      <button type="button" class="link-deletion-trigger" id="btnDeletionOpen" aria-expanded="false" aria-controls="deletionFlow">
+        Datenlöschung beantragen
+      </button>
+
+      <div class="deletion-flow" id="deletionFlow" hidden>
+        <div class="deletion-step is-active" id="deletionStep1" data-step="1">
+          <h3>Schritt 1 von 3 – Grund Ihrer Anfrage</h3>
+          <div class="radio-group" role="radiogroup" aria-label="Grund der Löschanfrage">
+            <label><input type="radio" name="deletionReason" value="datenschutz"> Datenschutzbedenken</label>
+            <label><input type="radio" name="deletionReason" value="keine-betreuung"> Keine weitere Betreuung erforderlich</label>
+            <label><input type="radio" name="deletionReason" value="vorsorge"> Allgemeine Vorsorge</label>
+            <label><input type="radio" name="deletionReason" value="sonstiges"> Sonstiges</label>
+          </div>
+          <div class="deletion-actions">
+            <button type="button" class="btn btn-step-next" id="btnDeletionStep1Next" disabled>Weiter</button>
+          </div>
+        </div>
+
+        <div class="deletion-step" id="deletionStep2" data-step="2">
+          <h3>Schritt 2 von 3 – Hinweis zur Löschung</h3>
+          <p class="deletion-hint">
+            Bitte beachten Sie, dass nach einer vollständigen Löschung bestimmte Informationen oder frühere Vorgänge nicht mehr nachvollzogen werden können. Einzelne Daten können aufgrund gesetzlicher Aufbewahrungspflichten weiterhin gespeichert bleiben.
+          </p>
+          <label class="checkbox-confirm">
+            <input type="checkbox" id="deletionAcknowledge">
+            <span>Ich habe die Hinweise zur Folge einer Datenlöschung zur Kenntnis genommen.</span>
+          </label>
+          <div class="deletion-actions">
+            <button type="button" class="btn btn-step-back" id="btnDeletionStep2Back">Zurück</button>
+            <button type="button" class="btn btn-step-next" id="btnDeletionStep2Next" disabled>Weiter</button>
+          </div>
+        </div>
+
+        <div class="deletion-step" id="deletionStep3" data-step="3">
+          <h3>Schritt 3 von 3 – Verbindliche Beantragung</h3>
+          <label class="checkbox-confirm">
+            <input type="checkbox" id="deletionConfirmFinal">
+            <span>Ich beantrage hiermit verbindlich die Löschung meiner personenbezogenen Daten, soweit dem keine gesetzlichen Pflichten entgegenstehen.</span>
+          </label>
+          <div class="deletion-actions">
+            <button type="button" class="btn btn-step-back" id="btnDeletionStep3Back">Zurück</button>
+            <button type="button" class="btn btn-step-final" id="btnDeletionSubmit" disabled>Datenlöschung verbindlich beantragen</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="deletion-success" id="deletionSuccess" role="status">
+        <p><strong>Ihr Antrag auf Datenlöschung ist bei uns eingegangen.</strong></p>
+        <p style="color: var(--color-text-muted); font-size: var(--text-md); margin-top: 8px;">
+          Wir prüfen Ihre Anfrage und informieren Sie über den weiteren Verlauf. Bearbeitungszeit: in der Regel innerhalb von 30 Tagen.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer-mini">
+    <a href="https://www.pflegehilfe.org/datenschutz">Datenschutzerklärung</a>
+    · <a href="https://www.pflegehilfe.org/impressum">Impressum</a>
+    · <a href="mailto:datenschutz@pflegehilfe.de">datenschutz@pflegehilfe.de</a>
+  </footer>
+
+  <script>
+    (function () {
+      var btnDownload = document.getElementById('btnDownloadAuskunft');
+      if (btnDownload) {
+        btnDownload.addEventListener('click', function () {
+          var content = [
+            'DATENAUSKUNFT GEMÄSS ART. 15 DSGVO',
+            'Verbund Pflegehilfe – Übersicht (Beispieldokument)',
+            'Erstellt am: ' + new Date().toLocaleDateString('de-DE'),
+            '',
+            'Hinweis: Dieses Dokument dient als Vorlage. In der Produktivumgebung',
+            'werden hier Ihre individuellen, aus der Datenbank ermittelten Daten ausgegeben.',
+            '',
+            '--- STAMMDATEN ---',
+            'Kontakt: (aus Ihrem Kundenprofil)',
+            'Beratungsstatus: aktiv',
+            '',
+            '--- KONTAKTPRÄFERENZEN ---',
+            'Telefonische Beratung: gemäß Ihren Einstellungen',
+            '',
+            '--- VERARBEITUNGSZWECKE ---',
+            'Pflegeberatung, Dokumentation von Anliegen, gesetzliche Pflichten',
+            '',
+            '--- SPEICHERDAUER ---',
+            'Entsprechend Zweck und gesetzlicher Aufbewahrungsfristen',
+            '',
+            '--- IHRE RECHTE ---',
+            'Berichtigung, Einschränkung, Löschung, Widerspruch – siehe datenverarbeitung.html',
+            '',
+            'Kontakt Datenschutz: datenschutz@pflegehilfe.de'
+          ].join('\n');
+
+          var blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'Datenauskunft_Verbund-Pflegehilfe.txt';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+      }
+
+      var btnOpen = document.getElementById('btnDeletionOpen');
+      var flow = document.getElementById('deletionFlow');
+      var success = document.getElementById('deletionSuccess');
+      var steps = [
+        document.getElementById('deletionStep1'),
+        document.getElementById('deletionStep2'),
+        document.getElementById('deletionStep3')
+      ];
+      var radios = document.querySelectorAll('input[name="deletionReason"]');
+      var ack = document.getElementById('deletionAcknowledge');
+      var confirmFinal = document.getElementById('deletionConfirmFinal');
+      var btnS1Next = document.getElementById('btnDeletionStep1Next');
+      var btnS2Back = document.getElementById('btnDeletionStep2Back');
+      var btnS2Next = document.getElementById('btnDeletionStep2Next');
+      var btnS3Back = document.getElementById('btnDeletionStep3Back');
+      var btnSubmit = document.getElementById('btnDeletionSubmit');
+
+      function showDeletionStep(n) {
+        steps.forEach(function (el, i) {
+          if (!el) return;
+          el.classList.toggle('is-active', i + 1 === n);
+        });
+      }
+
+      function anyReasonSelected() {
+        return Array.prototype.some.call(radios, function (r) { return r.checked; });
+      }
+
+      if (btnOpen && flow) {
+        btnOpen.addEventListener('click', function () {
+          var open = flow.classList.toggle('is-visible');
+          flow.hidden = !open;
+          btnOpen.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (open) {
+            success.classList.remove('is-visible');
+            showDeletionStep(1);
+          }
+        });
+      }
+
+      radios.forEach(function (r) {
+        r.addEventListener('change', function () {
+          if (btnS1Next) btnS1Next.disabled = !anyReasonSelected();
+        });
+      });
+
+      if (ack && btnS2Next) {
+        ack.addEventListener('change', function () {
+          btnS2Next.disabled = !ack.checked;
+        });
+      }
+
+      if (confirmFinal && btnSubmit) {
+        confirmFinal.addEventListener('change', function () {
+          btnSubmit.disabled = !confirmFinal.checked;
+        });
+      }
+
+      if (btnS1Next) btnS1Next.addEventListener('click', function () { showDeletionStep(2); });
+      if (btnS2Back) btnS2Back.addEventListener('click', function () { showDeletionStep(1); });
+      if (btnS2Next) btnS2Next.addEventListener('click', function () { showDeletionStep(3); });
+      if (btnS3Back) btnS3Back.addEventListener('click', function () { showDeletionStep(2); });
+
+      if (btnSubmit) {
+        btnSubmit.addEventListener('click', function () {
+          if (!confirmFinal || !confirmFinal.checked) return;
+          flow.classList.remove('is-visible');
+          flow.hidden = true;
+          btnOpen.setAttribute('aria-expanded', 'false');
+          btnOpen.style.display = 'none';
+          success.classList.add('is-visible');
+          window.scrollTo({ top: success.offsetTop - 40, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
