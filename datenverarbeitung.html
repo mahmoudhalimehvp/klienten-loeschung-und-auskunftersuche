@@ -304,17 +304,24 @@
 
     .partners-bar {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 20px 32px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
       margin-top: 0;
-      padding: 24px 20px;
+      padding: 24px 20px 20px;
       background: #fff;
       border: 1px solid var(--color-border);
       border-top: none;
       border-radius: 0 0 var(--radius) var(--radius);
       box-shadow: var(--shadow);
+    }
+
+    .partners-bar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 20px 32px;
     }
 
     .partners-group {
@@ -372,69 +379,218 @@
       border-radius: var(--radius) var(--radius) 0 0;
     }
 
-    /* Rights list */
-    .rights-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
+    .trustpilot-reviews {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--color-border);
     }
 
-    .rights-list li {
-      padding: 8px 0;
-      border-bottom: 1px solid var(--color-border);
-      font-size: var(--text-sm);
-      line-height: 1.45;
-      color: var(--color-text-muted);
-    }
-
-    .rights-list li:last-child { border-bottom: none; }
-
-    .rights-list strong {
-      display: inline;
-      color: var(--color-primary);
-      font-size: var(--text-sm);
-      font-weight: 600;
-    }
-
-    .rights-list strong::after {
-      content: ': ';
-      font-weight: 600;
-    }
-
-    .rights-list li.is-deletion strong { color: var(--color-text-muted); }
-
-    .rights-block .section-intro {
-      margin-bottom: 12px;
-      font-size: var(--text-sm);
-    }
-
-    .rights-block .section-title {
-      font-size: var(--text-lg);
-      margin-bottom: 8px;
-    }
-
-    /* CTA Auskunft */
-    .cta-auskunft {
+    .trustpilot-reviews h3 {
       text-align: center;
-      padding: 36px 28px;
-      background: linear-gradient(180deg, #fff 0%, #f8faf8 100%);
-      border: 2px solid #e8f0e4;
-    }
-
-    .cta-auskunft h2 {
-      font-size: var(--text-2xl);
-      margin: 0 0 12px;
+      font-size: 1.0625rem;
+      font-weight: 600;
       color: var(--color-text);
+      margin: 0 0 12px;
+      line-height: 1.3;
     }
 
-    .cta-auskunft p {
-      font-size: var(--text-base);
-      color: var(--color-text-muted);
-      margin: 0 auto 24px;
-      max-width: 480px;
-      line-height: 1.55;
+    .trustpilot-carousel {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
+    .trustpilot-track-wrap {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .trustpilot-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 0;
+    }
+
+    .trustpilot-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .trustpilot-card {
+      flex: 0 0 calc(25% - 12px);
+      min-width: 220px;
+      scroll-snap-align: start;
+      background: #fafafa;
+      border: 1px solid #ececec;
+      border-radius: 6px;
+      padding: 10px 12px;
+      box-shadow: none;
+    }
+
+    .trustpilot-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .review-stars {
+      color: #00b67a;
+      font-size: 0.875rem;
+      letter-spacing: 0.5px;
+      line-height: 1;
+    }
+
+    .review-stars .star-empty {
+      color: #dcdce6;
+    }
+
+    .review-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.625rem;
+      color: #666;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .review-verified-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #f2f2f2;
+      color: #666;
+      font-size: 0.5rem;
+      font-weight: 700;
+    }
+
+    .review-title {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+      line-height: 1.3;
+      color: var(--color-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .review-text {
+      font-size: 0.75rem;
+      color: #333;
+      line-height: 1.35;
+      margin: 0 0 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .review-meta {
+      font-size: 0.6875rem;
+      color: #888;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .trustpilot-nav {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #ddd;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.125rem;
+      line-height: 1;
+      color: #666;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .trustpilot-nav:hover:not(:disabled) {
+      border-color: #bbb;
+    }
+
+    .trustpilot-nav.is-active {
+      background: #222;
+      color: #fff;
+      border-color: #222;
+    }
+
+    .trustpilot-nav:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .trustpilot-footer {
+      text-align: center;
+      margin: 12px 0 0;
+      font-size: 0.75rem;
+      color: #666;
+      line-height: 1.4;
+    }
+
+    .trustpilot-footer a {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    .trustpilot-brand {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #191919;
+      line-height: 1;
+    }
+
+    .trustpilot-brand-star {
+      color: #00b67a;
+      font-size: 0.9375rem;
+      line-height: 1;
+    }
+
+    @media (max-width: 900px) {
+      .trustpilot-card {
+        flex: 0 0 calc(50% - 8px);
+        min-width: 200px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .trustpilot-carousel {
+        gap: 6px;
+      }
+
+      .trustpilot-nav {
+        width: 30px;
+        height: 30px;
+        font-size: 1rem;
+      }
+
+      .trustpilot-card {
+        flex: 0 0 82%;
+        min-width: 0;
+      }
+    }
+
+    /* FAQ */
     .btn {
       display: inline-block;
       font-family: inherit;
@@ -447,25 +603,6 @@
       text-decoration: none;
     }
 
-    .btn-primary-cta {
-      background: var(--color-retention-green);
-      color: #fff;
-      padding: 18px 32px;
-      min-width: 280px;
-      box-shadow: 0 2px 8px rgba(153, 194, 77, 0.4);
-    }
-
-    .btn-primary-cta:hover {
-      background: var(--color-retention-green-hover);
-    }
-
-    .cta-note {
-      margin-top: 16px;
-      font-size: var(--text-xs);
-      color: var(--color-text-muted);
-    }
-
-    /* FAQ */
     .faq-item {
       border-bottom: 1px solid var(--color-border);
     }
@@ -508,19 +645,7 @@
       padding-left: 1.25rem;
     }
 
-    /* Deletion – understated */
-    .deletion-section {
-      margin-top: 40px;
-      padding-top: 32px;
-      border-top: 1px solid var(--color-border);
-    }
-
-    .deletion-section .section-title {
-      font-size: var(--text-lg);
-      color: var(--color-text-muted);
-      font-weight: 600;
-    }
-
+    /* Deletion flow */
     .link-deletion-trigger {
       display: inline-block;
       margin-top: 8px;
@@ -640,8 +765,9 @@
 
     .deletion-success {
       display: none;
-      padding: 24px;
-      background: #fff;
+      margin-top: 20px;
+      padding: 20px;
+      background: var(--color-bg-alt);
       border: 1px solid var(--color-border);
       border-radius: var(--radius);
       text-align: center;
@@ -663,7 +789,6 @@
 
     @media (max-width: 600px) {
       .hero-card h1 { font-size: var(--text-2xl); }
-      .btn-primary-cta { min-width: 100%; width: 100%; }
       .header-phone { text-align: left; width: 100%; }
     }
   </style>
@@ -744,21 +869,95 @@
         <div class="trust-drive-banner">
           <p>In den letzten sechs Jahren durften wir über 2 Millionen Menschen beraten. Wir beraten Sie an sieben Tagen in der Woche zu allen Themen rund um Pflege und Barrierefreiheit. Unsere Kundenzufriedenheit wurde vom TÜV-Saarland mit „sehr gut“ ausgezeichnet. Und auch unsere Klienten bewerten unseren Service mit „hervorragend“.</p>
         </div>
-        <div class="partners-bar" aria-label="Zertifizierungen und Partner">
-          <div class="partners-group">
-            <span class="partners-label">Zertifiziert von:</span>
-            <div class="partners-logos">
-              <img src="https://pflegehilfestorage.blob.core.windows.net/newsletter/tuev-siegel-180-95-2.png" alt="TÜV Saarland" width="90" height="48">
+        <div class="partners-bar" aria-label="Zertifizierungen, Partner und Bewertungen">
+          <div class="partners-bar-top">
+            <div class="partners-group">
+              <span class="partners-label">Zertifiziert von:</span>
+              <div class="partners-logos">
+                <img src="https://pflegehilfestorage.blob.core.windows.net/newsletter/tuev-siegel-180-95-2.png" alt="TÜV Saarland" width="90" height="48">
+              </div>
+            </div>
+            <div class="partners-group">
+              <span class="partners-label">Unterstützt:</span>
+              <div class="partners-logos">
+                <span class="partner-logo-text">Pflegende Angehörige e.V.</span>
+                <span class="partner-logo-text is-compact">wege aus der einsamkeit e.V.</span>
+                <span class="partner-logo-text is-compact">INTENSIV Kinder</span>
+              </div>
             </div>
           </div>
-          <div class="partners-group">
-            <span class="partners-label">Unterstützt:</span>
-            <div class="partners-logos">
-              <span class="partner-logo-text">Pflegende Angehörige e.V.</span>
-              <span class="partner-logo-text is-compact">wege aus der einsamkeit e.V.</span>
-              <span class="partner-logo-text is-compact">INTENSIV Kinder</span>
+          <section class="trustpilot-reviews" aria-labelledby="trustpilot-heading">
+            <h3 id="trustpilot-heading">Die am besten bewertete Pflegeberatung Deutschlands</h3>
+            <div class="trustpilot-carousel">
+              <button type="button" class="trustpilot-nav trustpilot-nav-prev" aria-label="Vorherige Bewertungen">‹</button>
+              <div class="trustpilot-track-wrap">
+                <div class="trustpilot-track" id="trustpilotTrack">
+                  <article class="trustpilot-card">
+                    <div class="trustpilot-card-header">
+                      <div class="review-stars" aria-label="5 von 5 Sternen">★★★★★</div>
+                      <span class="review-verified"><span class="review-verified-icon" aria-hidden="true">✓</span>Auf Einladung</span>
+                    </div>
+                    <h4 class="review-title">Schnelle und kompetente …</h4>
+                    <p class="review-text">Schnelle und kompetente Beratung in einer kritischen Situation. Vielen Dank für die freundliche und verständliche Hilfe.</p>
+                    <p class="review-meta">Ilse Käufer-Weiß, vor 2 Minuten</p>
+                  </article>
+                  <article class="trustpilot-card">
+                    <div class="trustpilot-card-header">
+                      <div class="review-stars" aria-label="5 von 5 Sternen">★★★★★</div>
+                      <span class="review-verified"><span class="review-verified-icon" aria-hidden="true">✓</span>Auf Einladung</span>
+                    </div>
+                    <h4 class="review-title">Die guten und ehrlichen A…</h4>
+                    <p class="review-text">Die guten und ehrlichen Auskünfte sind hervorragend. Ich fühle mich gut aufgehoben und bestens informiert.</p>
+                    <p class="review-meta">Gamperl, vor 6 Minuten</p>
+                  </article>
+                  <article class="trustpilot-card">
+                    <div class="trustpilot-card-header">
+                      <div class="review-stars" aria-label="5 von 5 Sternen">★★★★★</div>
+                      <span class="review-verified"><span class="review-verified-icon" aria-hidden="true">✓</span>Auf Einladung</span>
+                    </div>
+                    <h4 class="review-title">Am Tag der Kontaktaufnah…</h4>
+                    <p class="review-text">Am Tag der Kontaktaufnahme mit dem Verbund Pflegehilfe erhielt ich eine ausführliche und sehr hilfreiche Beratung.</p>
+                    <p class="review-meta">Gabriele Herrmann, vor 19 Minuten</p>
+                  </article>
+                  <article class="trustpilot-card">
+                    <div class="trustpilot-card-header">
+                      <div class="review-stars" aria-label="4 von 5 Sternen">★★★★<span class="star-empty">★</span></div>
+                      <span class="review-verified"><span class="review-verified-icon" aria-hidden="true">✓</span>Auf Einladung</span>
+                    </div>
+                    <h4 class="review-title">Wichtig.</h4>
+                    <p class="review-text">Danke für Anruf, sehr hilfreich.</p>
+                    <p class="review-meta">ries@hotmail.de, vor 33 Minuten</p>
+                  </article>
+                  <article class="trustpilot-card">
+                    <div class="trustpilot-card-header">
+                      <div class="review-stars" aria-label="5 von 5 Sternen">★★★★★</div>
+                      <span class="review-verified"><span class="review-verified-icon" aria-hidden="true">✓</span>Auf Einladung</span>
+                    </div>
+                    <h4 class="review-title">Sehr freundliche Beratung</h4>
+                    <p class="review-text">Sehr freundliche Beratung, alle Fragen wurden geduldig beantwortet. Klare Empfehlung für alle Pflege-Angehörigen.</p>
+                    <p class="review-meta">Monika S., vor 1 Stunde</p>
+                  </article>
+                  <article class="trustpilot-card">
+                    <div class="trustpilot-card-header">
+                      <div class="review-stars" aria-label="5 von 5 Sternen">★★★★★</div>
+                      <span class="review-verified"><span class="review-verified-icon" aria-hidden="true">✓</span>Auf Einladung</span>
+                    </div>
+                    <h4 class="review-title">Top Service</h4>
+                    <p class="review-text">Top Service und schnelle Rückmeldung. Endlich jemand, der sich wirklich Zeit nimmt und verständlich erklärt.</p>
+                    <p class="review-meta">Thomas W., vor 2 Stunden</p>
+                  </article>
+                </div>
+              </div>
+              <button type="button" class="trustpilot-nav trustpilot-nav-next is-active" aria-label="Nächste Bewertungen">›</button>
             </div>
-          </div>
+            <p class="trustpilot-footer">
+              Bewertet mit <strong>4,8</strong> von 5, basierend auf <a href="https://de.trustpilot.com/review/www.pflegehilfe.org" target="_blank" rel="noopener noreferrer">104.197 Bewertungen</a>. Einige unserer 4- &amp; 5-Sterne-Bewertungen.
+            </p>
+            <div class="trustpilot-brand">
+              <span class="trustpilot-brand-star" aria-hidden="true">★</span>
+              <span>Trustpilot</span>
+            </div>
+          </section>
         </div>
       </div>
     </section>
@@ -778,98 +977,55 @@
       </article>
     </section>
 
-    <!-- 3. DSGVO-Rechte -->
-    <section class="section rights-block" aria-labelledby="rights-title">
-      <article class="card">
-        <h2 class="section-title" id="rights-title">Ihre Datenschutzrechte</h2>
-        <p class="section-intro">
-          Sie haben jederzeit das Recht auf Auskunft über die zu Ihrer Person gespeicherten Daten sowie unter bestimmten Voraussetzungen auf Berichtigung, Einschränkung oder Löschung.
-        </p>
-        <ul class="rights-list">
-          <li><strong>Auskunft (Art. 15 DSGVO)</strong> Übersicht der zu Ihrer Person gespeicherten Daten.</li>
-          <li><strong>Transparenz</strong> Informationen zu Zweck, Herkunft und Empfängern der Daten.</li>
-          <li><strong>Berichtigung (Art. 16 DSGVO)</strong> Korrektur unrichtiger oder unvollständiger Angaben.</li>
-          <li><strong>Einschränkung (Art. 18 DSGVO)</strong> Verarbeitung unter bestimmten Voraussetzungen aussetzen.</li>
-          <li class="is-deletion"><strong>Löschung (Art. 17 DSGVO)</strong> Löschung, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</li>
-        </ul>
-      </article>
-    </section>
-
-    <!-- 4. Auskunftsersuch – Haupt-CTA -->
-    <section class="section" aria-labelledby="auskunft-title">
-      <article class="card cta-auskunft">
-        <h2 id="auskunft-title">Datenauskunft herunterladen</h2>
-        <p>Erhalten Sie eine Übersicht der zu Ihrer Person gespeicherten Daten gemäß Art. 15 DSGVO – transparent, strukturiert und zum Download bereit.</p>
-        <button type="button" class="btn btn-primary-cta" id="btnDownloadAuskunft">Datenauskunft herunterladen</button>
-        <p class="cta-note">Die Datei wird auf Ihrem Gerät gespeichert. Bei Rückfragen: <a href="mailto:datenschutz@pflegehilfe.de">datenschutz@pflegehilfe.de</a></p>
-      </article>
-    </section>
-
-    <!-- 5. FAQ -->
+    <!-- 3. FAQ -->
     <section class="section" aria-labelledby="faq-title">
       <article class="card">
         <h2 class="section-title" id="faq-title">Häufige Fragen zum Datenschutz</h2>
         <details class="faq-item">
-          <summary>Welche Daten werden gespeichert?</summary>
+          <summary>Wie erhalte ich Auskunft über meine Daten?</summary>
           <div class="faq-answer">
-            <p>Je nach Nutzung unserer Services können u. a. Kontaktdaten, Beratungsinhalte, Präferenzen zu Anrufen und Korrespondenz gespeichert werden. In Ihrer Datenauskunft sehen Sie eine zusammengefasste Übersicht.</p>
+            <p>Die angeforderte Datenauskunft stellen wir Ihnen standardmäßig per E-Mail zur Verfügung.</p>
           </div>
         </details>
         <details class="faq-item">
-          <summary>Warum werden Daten gespeichert?</summary>
+          <summary>Wie lange dauert die Bearbeitung einer Betroffenenanfrage?</summary>
           <div class="faq-answer">
-            <p>Zur Durchführung der Beratung, zur Dokumentation Ihrer Kontaktwünsche, zur Erfüllung gesetzlicher Pflichten und – mit Ihrer Einwilligung – für Informationen zu relevanten Themen rund um Pflege.</p>
+            <p>Wir bearbeiten Ihr Anliegen so schnell wie möglich. In jedem Fall erhalten Sie innerhalb von 30 Tagen eine Rückmeldung.</p>
           </div>
         </details>
         <details class="faq-item">
-          <summary>Wie lange werden Daten aufbewahrt?</summary>
+          <summary>Wie erfolgt die Verifizierung meiner Anfrage?</summary>
           <div class="faq-answer">
-            <p>Nur so lange, wie es für den jeweiligen Zweck erforderlich ist oder gesetzliche Aufbewahrungsfristen es vorschreiben. Danach werden Daten gelöscht oder anonymisiert.</p>
+            <p>Zur Überprüfung Ihrer Identität gleichen wir die von Ihnen übermittelten Daten mit den in unserem System hinterlegten Informationen ab. Sollten Unklarheiten bestehen oder die Daten nicht eindeutig zugeordnet werden können, kontaktieren wir Sie mit entsprechenden Rückfragen.</p>
           </div>
         </details>
         <details class="faq-item">
-          <summary>Wer hat Zugriff auf meine Daten?</summary>
+          <summary>Wie erfolgt die Löschung meiner Daten?</summary>
           <div class="faq-answer">
-            <p>Ausschließlich berechtigte Mitarbeitende im Rahmen ihrer Aufgaben sowie ggf. Auftragsverarbeiter mit vertraglichen Datenschutzvereinbarungen. Eine Weitergabe an Dritte erfolgt nur bei gesetzlicher Pflicht oder Einwilligung.</p>
+            <p>Nach Eingang Ihres Löschantrags prüfen wir zunächst, ob gesetzliche Aufbewahrungspflichten einer Löschung entgegenstehen. Ist dies nicht der Fall, werden Ihre Daten gelöscht. Eine Bestätigung über die erfolgte Löschung erhalten Sie anschließend per E-Mail.</p>
           </div>
         </details>
         <details class="faq-item">
-          <summary>Wie wird Datenschutz sichergestellt?</summary>
+          <summary>An wen kann ich mich bei weiteren Anliegen wenden?</summary>
           <div class="faq-answer">
-            <p>Durch technische und organisatorische Maßnahmen: Zugriffskontrollen, Verschlüsselung, Schulungen, regelmäßige Prüfungen und einen benannten Datenschutzbeauftragten.</p>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>Was passiert bei einer vollständigen Datenlöschung?</summary>
-          <div class="faq-answer">
-            <p>Bei einer vollständigen Löschung werden personenbezogene Daten in unseren Systemen entfernt, soweit dem keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Bitte beachten Sie:</p>
-            <ul>
-              <li>Bestimmte Informationen können danach nicht wiederhergestellt werden.</li>
-              <li>Frühere Anliegen und Beratungshistorien sind nicht mehr nachvollziehbar.</li>
-              <li>Einzelne Daten können aufgrund gesetzlicher Vorgaben weiterhin aufbewahrt werden müssen.</li>
-            </ul>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>Welche gesetzlichen Aufbewahrungspflichten bestehen?</summary>
-          <div class="faq-answer">
-            <p>Je nach Sachverhalt können handels- oder steuerrechtliche Fristen sowie dokumentationspflichtige Bereiche der Pflegeberatung greifen. In solchen Fällen schränken wir die Verarbeitung ein oder löschen nach Ablauf der Frist.</p>
+            <p>Bei Fragen oder Unterstützungsbedarf steht Ihnen unser Datenschutzteam gerne zur Verfügung: <a href="mailto:datenschutz@pflegehilfe.de">datenschutz@pflegehilfe.de</a>.</p>
           </div>
         </details>
       </article>
     </section>
 
-    <!-- 6. Datenlöschung – zurückhaltend, mehrstufig -->
-    <section class="deletion-section" aria-labelledby="deletion-title">
-      <h2 class="section-title" id="deletion-title">Weitere Datenschutzanfragen</h2>
-      <p class="section-intro" style="margin-bottom: 0;">
-        Wenn Sie eine Löschung Ihrer Daten beantragen möchten, können Sie dies hier in wenigen Schritten tun.
-      </p>
-      <button type="button" class="link-deletion-trigger" id="btnDeletionOpen" aria-expanded="false" aria-controls="deletionFlow">
-        Datenlöschung beantragen
-      </button>
+    <!-- 6. Datenlöschung -->
+    <section class="section" aria-labelledby="deletion-title">
+      <article class="card">
+        <h2 class="section-title" id="deletion-title">Weitere Datenschutzanfragen</h2>
+        <p class="section-intro" style="margin-bottom: 0;">
+          Wenn Sie eine Löschung Ihrer Daten beantragen möchten, können Sie dies hier in wenigen Schritten tun.
+        </p>
+        <button type="button" class="link-deletion-trigger" id="btnDeletionOpen" aria-expanded="false" aria-controls="deletionFlow">
+          Datenlöschung beantragen
+        </button>
 
-      <div class="deletion-flow" id="deletionFlow" hidden>
+        <div class="deletion-flow" id="deletionFlow" hidden>
         <div class="deletion-step is-active" id="deletionStep1" data-step="1">
           <h3>Schritt 1 von 3 – Grund Ihrer Anfrage</h3>
           <div class="radio-group" role="radiogroup" aria-label="Grund der Löschanfrage">
@@ -917,6 +1073,7 @@
           Wir prüfen Ihre Anfrage und informieren Sie über den weiteren Verlauf. Bearbeitungszeit: in der Regel innerhalb von 30 Tagen.
         </p>
       </div>
+      </article>
     </section>
 
   </main>
@@ -929,48 +1086,6 @@
 
   <script>
     (function () {
-      var btnDownload = document.getElementById('btnDownloadAuskunft');
-      if (btnDownload) {
-        btnDownload.addEventListener('click', function () {
-          var content = [
-            'DATENAUSKUNFT GEMÄSS ART. 15 DSGVO',
-            'Verbund Pflegehilfe – Übersicht (Beispieldokument)',
-            'Erstellt am: ' + new Date().toLocaleDateString('de-DE'),
-            '',
-            'Hinweis: Dieses Dokument dient als Vorlage. In der Produktivumgebung',
-            'werden hier Ihre individuellen, aus der Datenbank ermittelten Daten ausgegeben.',
-            '',
-            '--- STAMMDATEN ---',
-            'Kontakt: (aus Ihrem Kundenprofil)',
-            'Beratungsstatus: aktiv',
-            '',
-            '--- KONTAKTPRÄFERENZEN ---',
-            'Telefonische Beratung: gemäß Ihren Einstellungen',
-            '',
-            '--- VERARBEITUNGSZWECKE ---',
-            'Pflegeberatung, Dokumentation von Anliegen, gesetzliche Pflichten',
-            '',
-            '--- SPEICHERDAUER ---',
-            'Entsprechend Zweck und gesetzlicher Aufbewahrungsfristen',
-            '',
-            '--- IHRE RECHTE ---',
-            'Berichtigung, Einschränkung, Löschung, Widerspruch – siehe datenverarbeitung.html',
-            '',
-            'Kontakt Datenschutz: datenschutz@pflegehilfe.de'
-          ].join('\n');
-
-          var blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement('a');
-          a.href = url;
-          a.download = 'Datenauskunft_Verbund-Pflegehilfe.txt';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-        });
-      }
-
       var btnOpen = document.getElementById('btnDeletionOpen');
       var flow = document.getElementById('deletionFlow');
       var success = document.getElementById('deletionSuccess');
@@ -1045,6 +1160,37 @@
           window.scrollTo({ top: success.offsetTop - 40, behavior: 'smooth' });
         });
       }
+    })();
+
+    (function () {
+      var track = document.getElementById('trustpilotTrack');
+      var prev = document.querySelector('.trustpilot-nav-prev');
+      var next = document.querySelector('.trustpilot-nav-next');
+      if (!track || !prev || !next) return;
+
+      function scrollAmount() {
+        var card = track.querySelector('.trustpilot-card');
+        if (!card) return 240;
+        return card.offsetWidth + 16;
+      }
+
+      function updateNav() {
+        var maxScroll = track.scrollWidth - track.clientWidth;
+        prev.disabled = track.scrollLeft <= 1;
+        next.disabled = track.scrollLeft >= maxScroll - 1;
+        prev.classList.toggle('is-active', !prev.disabled);
+        next.classList.toggle('is-active', !next.disabled);
+      }
+
+      prev.addEventListener('click', function () {
+        track.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
+      });
+      next.addEventListener('click', function () {
+        track.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
+      });
+      track.addEventListener('scroll', updateNav);
+      window.addEventListener('resize', updateNav);
+      updateNav();
     })();
   </script>
 </body>
